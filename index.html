@@ -45,7 +45,7 @@ input,textarea{background:var(--clair);color:var(--nuit);border:0;border-radius:
 .rond::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--bois);border:5px solid #fff;box-shadow:0 0 0 2px var(--bois);animation:bat 1.8s infinite}
 @keyframes bat{50%{transform:scale(.72)}}
 .sous{display:grid;gap:10px;padding-top:14px}
-.carte{background:var(--creux);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;min-height:68px;padding:10px 14px}
+.carte{background:var(--creux);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:2px 10px;min-height:68px;padding:10px 14px}
 .carte small{grid-column:1;color:var(--bois);font-size:15px;line-height:1.2}
 .carte b{grid-column:1;font-size:18px;line-height:1.2}
 .carte svg{grid-column:2;grid-row:1/3;width:26px;height:26px}
@@ -107,7 +107,7 @@ const $ = (i) => document.getElementById(i);
 const VUES = { cuisine: ['Coin repas', 'mur', 'table'], poele: ['Coin feu', 'mur', 'poele'], salon: ['Salon', 'canape', 'rideaux'] };
 const CHOIX = {
   mur: ['Le mur', { pierre: 'Pierre', ardoise: 'Ardoise', chaux: 'Chaux claire', meleze: 'Bois et pierre' }],
-  table: ['La table', { pierre: 'Chêne, chaises en corde', ardoise: 'Chêne, chaises grises', chaux: 'Chêne, pieds tournés', meleze: 'Chêne, chaises noires' }],
+  table: ['La table', { pierre: 'Chaises en corde', ardoise: 'Chaises grises', chaux: 'Pieds tournés', meleze: 'Chaises noires' }],
   poele: ['Le poêle', { pierre: 'Noir arrondi', ardoise: 'Pierre grise', chaux: 'Ivoire', meleze: 'Noir et fin' }],
   canape: ['Le canapé', { pierre: 'Beige', ardoise: 'Gris foncé', chaux: 'Crème', meleze: 'Vert' }],
   rideaux: ['Les rideaux', { lin: 'Lin clair', sapin: 'Vert sapin', terre: 'Terre cuite', coeurs: 'Vos rideaux actuels' }] };
@@ -141,7 +141,7 @@ async function montrer(doux) {
     c.innerHTML = '<small></small><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>'; c.querySelector('small').textContent = CHOIX[k][0]; c.querySelector('b').textContent = CHOIX[k][1][etat[k]]; return c; }));
   $('ronds').hidden = compare; $('curseur').hidden = !compare; $('photo').classList.toggle('compare', compare);
   $('ronds').replaceChildren(...[a, b].map((k) => { const r = document.createElement('button'); r.type = 'button'; r.className = 'rond'; r.id = 'rond-' + k; r.dataset.k = k; r.textContent = CHOIX[k][0]; [r.style.left, r.style.top] = PLACE[vue][k].map((n) => n + '%'); return r; }));
-  $('comparer').textContent = compare ? 'Continuer à essayer' : 'Voir avant'; $('comparer').setAttribute('aria-pressed', compare);
+  $('comparer').textContent = compare ? 'Retour' : 'Voir avant'; $('comparer').setAttribute('aria-pressed', compare);
   $('aide').textContent = compare ? 'Faites glisser le trait blanc.' : 'Touchez un rond sur la photo : elle change.';
   try {
     const [p, q] = await Promise.all([photo('avant-' + vue), photo(nom())]); if (j !== jeton) return;
