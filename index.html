@@ -2,64 +2,76 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Composez votre pièce</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:dark;--fond:#2b3238;--creux:#20262b;--clair:#f4f1ea;--doux:#c9cecf;--bois:#e3b27a;--nuit:#20262b}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--fond);color:var(--clair);font:18px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+:root{color-scheme:dark;--fond:#20262b;--clair:#f4f1ea;--doux:#c9cecf;--bois:#e3b27a;--nuit:#20262b;--bas:env(safe-area-inset-bottom,0px);--haut:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:var(--fond);color:var(--clair);font:18px/1.4 "Hanken Grotesk",system-ui,sans-serif}
 h1,h2,p{margin:0}[hidden]{display:none!important}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(24px,3.4vw,32px);line-height:1.12;letter-spacing:-.01em}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;border-radius:14px;min-height:52px;padding:8px 16px}
-:focus-visible{outline:3px solid var(--bois);outline-offset:3px}
-/* entrée */
+h1{font-size:34px;line-height:1.08;letter-spacing:-.02em}h2{font-size:24px;line-height:1.15;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:48px;padding:6px 16px;border-radius:14px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--bois);outline-offset:2px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #entree{min-height:100svh;display:grid;place-content:center;padding:24px;grid-template-columns:minmax(0,380px);gap:20px}
-#entree form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:500}
-input,textarea{background:var(--clair);color:var(--nuit);border:0;border-radius:12px;padding:13px 15px;font-size:20px;width:100%}
-.fort{background:var(--bois);color:var(--nuit);font-weight:700;font-size:20px}
-#faux{color:#ffc9b8;min-height:1.5em}
-/* jeu */
-#jeu{max-width:1100px;margin:auto;padding:18px 0 40px}
-.marge{padding-inline:16px}
-.tete{display:grid;gap:4px;padding-bottom:14px}
-.tete p{color:var(--doux)}
-.deux,.trois{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.trois{grid-template-columns:repeat(3,minmax(0,1fr));background:var(--creux);border-radius:16px;padding:5px;margin-bottom:12px}
-.trois button{background:none;color:var(--doux);font-weight:500;padding:4px}
-.trois [aria-pressed=true]{background:var(--clair);color:var(--nuit)}
-#photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--creux);user-select:none;-webkit-user-select:none;--x:0%;width:min(100%,calc((100svh - 330px)*4/3));min-width:min(100%,340px);margin:auto}
-#photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-touch-callout:none}
-#photo img.vient{animation:vient .35s ease-out}
-@keyframes vient{from{opacity:0}}
-#dessus{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
-#photo.compare{touch-action:pan-y;cursor:ew-resize}
-#barre{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
-#poignee{position:absolute;top:50%;left:var(--x);width:60px;height:60px;min-height:0;margin:-30px 0 0 -30px;border-radius:50%;background:#fff;color:var(--nuit);display:grid;place-items:center;padding:0;touch-action:none;box-shadow:0 3px 14px #0007}
-.mot{position:absolute;bottom:12px;padding:4px 12px;border-radius:99px;background:#20262bd9;font-size:16px;font-weight:500;pointer-events:none}
-.rond{position:absolute;transform:translate(-50%,-50%);min-height:46px;padding:4px 15px 4px 8px;border-radius:99px;background:#fff;color:var(--nuit);font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 16px #0008;white-space:nowrap}
-.rond::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--bois);border:5px solid #fff;box-shadow:0 0 0 2px var(--bois);animation:bat 1.8s infinite}
-@keyframes bat{50%{transform:scale(.72)}}
-.sous{display:grid;gap:10px;padding-top:14px}
-.carte{background:var(--creux);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:2px 10px;min-height:68px;padding:10px 14px}
-.carte small{grid-column:1;color:var(--bois);font-size:15px;line-height:1.2}
-.carte b{grid-column:1;font-size:18px;line-height:1.2}
-.carte svg{grid-column:2;grid-row:1/3;width:26px;height:26px}
-.simple{background:none;box-shadow:inset 0 0 0 2px #59646d;font-weight:500}
-.envoi{background:var(--clair);color:var(--nuit);margin-top:32px;padding:28px 16px}
-.envoi>div{max-width:640px;margin:auto;display:grid;gap:14px}
-.envoi textarea{background:#fff;box-shadow:inset 0 0 0 2px #cfcabd;min-height:96px;resize:vertical}
-.envoi .fort{background:var(--nuit);color:#fff}
-.envoi pre{white-space:pre-wrap;font:inherit;font-size:16px;background:#fff;border-radius:12px;padding:12px 14px;margin:0;overflow-wrap:anywhere}
-details{color:var(--doux);font-size:16px;margin-top:28px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;color:var(--clair)}
-details p+p{margin-top:10px}
-@media(max-width:380px){.trois button{font-size:16px}.rond{font-size:15px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#entree form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:500}
+input{background:#fff;color:var(--nuit);border:0;border-radius:12px;padding:12px 15px;font-size:19px;width:100%;min-height:52px}
+.fort{background:var(--bois);color:var(--nuit);font-weight:700}
+#faux{color:#ffc9b8;min-height:1.4em}
+/* l'application : la photo prend tout l'écran */
+#app{position:fixed;inset:0;overflow:hidden;overflow:clip;user-select:none;-webkit-user-select:none}
+#scene{position:absolute;inset:0;touch-action:none;cursor:pointer}
+#cadre{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#cadre.doux{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#cadre img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-touch-callout:none}
+#cadre img.vient{animation:vient .7s ease-out}@keyframes vient{from{opacity:0}}
+#lueur{position:absolute;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(110deg,#fff0 30%,#ffffffb0 50%,#fff0 70%) 0 0/260% 100%;-webkit-mask:radial-gradient(closest-side,#000 25%,#0000);mask:radial-gradient(closest-side,#000 25%,#0000);animation:lueur 1.5s linear infinite;pointer-events:none}
+@keyframes lueur{from{background-position:180% 0}to{background-position:-80% 0}}
+#points button{position:absolute;left:0;top:0;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;background:none;display:grid;place-items:center}
+#points button::before{content:"";width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 7px #ffffff52,0 1px 10px #000a;animation:bat 2.2s ease-in-out infinite}
+@keyframes bat{50%{box-shadow:0 0 0 12px #ffffff26,0 1px 10px #000a}}
+#ici{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;pointer-events:none}
+#ici i{position:absolute;inset:0;border-radius:50%;border:4px solid var(--bois);box-shadow:0 0 0 2px #0006,inset 0 0 0 2px #0006}
+#ici b{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:19px;background:conic-gradient(var(--bois) var(--p,0%),#ffffff38 0);-webkit-mask:none}
+#ici b::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#20262bee}#ici b span{position:relative}
+#trait{position:absolute;top:0;bottom:0;left:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 12px #0008;pointer-events:none}
+#trait::after{content:"";position:absolute;top:50%;left:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2320262b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-4 5 4 5M16 7l4 5-4 5'/%3E%3C/svg%3E") center/34px no-repeat;box-shadow:0 3px 14px #0008}
+.cote{position:absolute;top:50%;margin-top:-90px;padding:5px 13px;border-radius:99px;background:#20262be6;font-weight:500;font-size:16px;pointer-events:none}
+#tete{position:absolute;left:0;right:0;top:0;padding:calc(10px + var(--haut)) 10px 26px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(#0b0e10b8,#0b0e1000);pointer-events:none}
+#tete::-webkit-scrollbar{display:none}
+#tete button{flex:none;pointer-events:auto;background:#20262bd9;font-weight:500;min-height:46px;border-radius:99px;position:relative}
+#tete [aria-pressed=true]{background:var(--clair);color:var(--nuit)}
+#tete .neuf::after{content:"";position:absolute;top:2px;right:4px;width:13px;height:13px;border-radius:50%;background:var(--bois);border:2px solid var(--nuit)}
+#pied{position:absolute;left:0;right:0;bottom:0;padding:44px 10px calc(10px + var(--bas));background:linear-gradient(#0b0e1000,#0b0e10d0);display:grid;gap:10px;justify-items:center;pointer-events:none}
+#pied>*{pointer-events:auto}
+#dit{background:#20262bf2;border-radius:18px;padding:9px 12px 9px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;max-width:min(100%,560px);font-weight:500;box-shadow:0 3px 18px #0006;min-height:48px;text-align:center}
+#dit.trois span{flex-basis:100%}
+#dit button{background:var(--clair);color:var(--nuit);font-weight:700;min-height:44px;padding:4px 15px}
+#dit button.fort{background:var(--bois)}
+#barre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(100%,520px);background:#20262bf2;border-radius:20px;padding:5px}
+#barre button{background:none;padding:7px 2px 6px;display:grid;justify-items:center;gap:3px;font-size:14.5px;font-weight:500;min-height:58px;line-height:1.1}
+#barre button:disabled{opacity:.38;cursor:default}#barre [aria-pressed=true]{background:var(--clair);color:var(--nuit)}
+#barre svg{width:25px;height:25px}
+.feuille{position:absolute;left:0;right:0;bottom:var(--clavier,0px);background:var(--clair);color:var(--nuit);border-radius:24px 24px 0 0;padding:16px 16px calc(16px + var(--bas));display:grid;gap:13px;max-height:min(66%,620px);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 -6px 40px #000a;animation:monte .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes monte{from{transform:translateY(60%);opacity:0}}
+.feuille header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.croix{background:#20262b14;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+#idees{display:flex;flex-wrap:wrap;gap:8px}
+#idees button{background:#fff;box-shadow:inset 0 0 0 1.5px #d8d3c6;display:flex;align-items:center;gap:9px;padding:5px 15px 5px 7px;border-radius:99px;font-weight:500;text-align:left;line-height:1.15}
+#idees button::before{content:"";width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0003;flex:none}
+.feuille form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.feuille form input{box-shadow:inset 0 0 0 2px #20262b}
+.feuille form button{background:var(--nuit);color:#fff;font-weight:700}
+#galerie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#galerie button{padding:0 0 9px;background:#fff;overflow:hidden;font-weight:700;display:grid;gap:7px;box-shadow:inset 0 0 0 1.5px #d8d3c6}
+#galerie img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ddd6c8}
+#info p{font-size:17px}
+@media(min-width:900px){.feuille{left:auto;right:20px;bottom:20px;width:430px;border-radius:24px;max-height:calc(100% - 110px)}#tete{padding:18px 18px 30px}#pied{padding-bottom:20px}}
+@media(max-height:520px){#barre button{min-height:46px;font-size:13px}#barre svg{width:20px;height:20px}#pied{gap:6px;padding-top:20px}.feuille{max-height:92%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -73,119 +85,281 @@ details p+p{margin-top:10px}
   </form>
 </main>
 
-<main id="jeu" hidden>
-  <div class="marge">
-    <div class="tete"><h1>Composez votre pièce</h1><p id="aide">Touchez un rond sur la photo : elle change.</p></div>
-    <div class="trois" id="vues" role="group" aria-label="Endroit de la pièce"></div>
+<main id="app" hidden>
+  <div id="scene"><div id="cadre"><img id="dessous" alt="" draggable="false"><img id="dessus" alt="Votre pièce" draggable="false"><div id="lueur" hidden></div></div></div>
+  <div id="points"></div>
+  <div id="ici" hidden><i></i><b hidden><span></span></b></div>
+  <div id="compare" hidden><div id="trait"></div><span class="cote" style="left:12px">Aujourd’hui</span><span class="cote" style="right:12px">Votre projet</span></div>
+  <nav id="tete" aria-label="Vues de la pièce"></nav>
+  <div id="pied">
+    <div id="dit" role="status"></div>
+    <div id="barre">
+      <button type="button" id="b-styles"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Styles</button>
+      <button type="button" id="b-avant" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Avant</button>
+      <button type="button" id="b-tout" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tout voir</button>
+      <button type="button" id="b-annuler"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button>
+      <button type="button" id="b-garder"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Garder</button>
+    </div>
   </div>
-  <div id="photo">
-    <img id="avant" alt="La pièce aujourd’hui" draggable="false">
-    <div id="dessus"><img id="apres" alt="Votre projet" draggable="false"></div>
-    <div id="ronds"></div>
-    <div id="curseur" hidden><div id="barre"></div><span class="mot" style="left:12px">Aujourd’hui</span><span class="mot" style="right:12px">Votre projet</span>
-      <button type="button" id="poignee" role="slider" aria-label="Comparer aujourd’hui et votre projet" aria-valuemin="0" aria-valuemax="100"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></button></div>
-  </div>
-  <div class="marge sous">
-    <div class="deux" id="cartes"></div>
-    <div class="deux"><button type="button" class="simple" id="hasard">Surprise</button><button type="button" class="simple" id="comparer" aria-pressed="false">Voir avant</button></div>
-  </div>
-  <section class="envoi"><div>
-    <h2>Ça vous plaît ? Une autre idée ?</h2>
-    <label>Votre idée, avec vos mots (facultatif)<textarea id="idee" placeholder="Exemple : la même chose avec un canapé rouge"></textarea></label>
-    <button type="button" class="fort" id="envoyer">Envoyer</button>
-    <pre id="texte" hidden></pre><p id="envoye" role="status"></p>
-  </div></section>
-  <div class="marge"><details><summary>À savoir avant de commander</summary>
-    <p>Ces images sont des simulations faites à partir de vos photos. Elles montrent une ambiance, pas des produits précis. Les mesures sont estimées à l’œil et le paysage derrière les vitres est imaginé.</p>
-    <p>La pierre et le bois ne se posent pas directement sur les panneaux actuels derrière un poêle. Votre poêliste doit valider le support, les distances et le raccord au conduit.</p>
-  </details></div>
+  <section class="feuille" id="changer" role="dialog" aria-labelledby="quoi" hidden>
+    <header><h2 id="quoi"></h2><button type="button" class="croix" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <form id="libre"><input id="texte" maxlength="300" autocomplete="off" enterkeyhint="go" aria-label="Écrivez ce que vous voulez"><button id="go">Changer</button></form>
+    <div id="idees"></div>
+  </section>
+  <section class="feuille" id="styles" role="dialog" aria-label="Styles" hidden>
+    <header><h2>Choisissez un style</h2><button type="button" class="croix" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div id="galerie"></div>
+    <button type="button" id="b-info" style="background:none;text-decoration:underline;justify-self:start;padding:0">À savoir avant de commander</button>
+  </section>
+  <section class="feuille" id="info" role="dialog" aria-label="À savoir" hidden>
+    <header><h2>À savoir avant de commander</h2><button type="button" class="croix" aria-label="Fermer"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <p>Les images sont des simulations faites à partir de vos photos. Les mesures sont estimées à l’œil, et les bords de « Toute la pièce » sont imaginés.</p>
+    <p>La pierre et le bois ne se posent pas directement sur les panneaux actuels derrière un poêle. Votre poêliste doit valider le support, les distances et le conduit.</p>
+    <p>Vos demandes sont gardées pour améliorer l’application.</p>
+  </section>
 </main>
 
 <script>
-{
-const $ = (i) => document.getElementById(i);
-const VUES = { cuisine: ['Coin repas', 'mur', 'table'], poele: ['Coin feu', 'mur', 'poele'], salon: ['Salon', 'canape', 'rideaux'] };
-const CHOIX = {
-  mur: ['Le mur', { pierre: 'Pierre', ardoise: 'Ardoise', chaux: 'Chaux claire', meleze: 'Bois et pierre' }],
-  table: ['La table', { pierre: 'Chaises en corde', ardoise: 'Chaises grises', chaux: 'Pieds tournés', meleze: 'Chaises noires' }],
-  poele: ['Le poêle', { pierre: 'Noir arrondi', ardoise: 'Pierre grise', chaux: 'Ivoire', meleze: 'Noir et fin' }],
-  canape: ['Le canapé', { pierre: 'Beige', ardoise: 'Gris foncé', chaux: 'Crème', meleze: 'Vert' }],
-  rideaux: ['Les rideaux', { lin: 'Lin clair', sapin: 'Vert sapin', terre: 'Terre cuite', coeurs: 'Vos rideaux actuels' }] };
-const PLACE = { cuisine: { mur: [27, 40], table: [60, 74] }, poele: { mur: [50, 34], poele: [40, 66] }, salon: { canape: [44, 62], rideaux: [27, 42] } };
-let etat = { mur: 'pierre', table: 'pierre', poele: 'pierre', canape: 'pierre', rideaux: 'lin' }, vue = 'cuisine', compare = false, cle = null;
-const essais = {};
-const garde = { lire(k) { try { return JSON.parse(localStorage.getItem('piece-' + k)); } catch (_) { return null; } }, ecrire(k, v) { try { v === null ? localStorage.removeItem('piece-' + k) : localStorage.setItem('piece-' + k, JSON.stringify(v)); } catch (_) {} } };
+/* Petit client de messagerie (MQTT 3.1.1 sur WebSocket), le même dans la page et dans l'atelier. Les messages passent chiffrés. */
+function relais(adresses, ecoute, recu, etat = () => {}) {
+  const txt = (s) => { const b = new TextEncoder().encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+  const paquet = (t, c) => { const l = []; let n = c.length; do { let o = n % 128; n = Math.floor(n / 128); if (n) o |= 128; l.push(o); } while (n); const p = new Uint8Array(1 + l.length + c.length); p[0] = t; p.set(l, 1); p.set(c, 1 + l.length); return p; };
+  const L = adresses.map((u) => {
+    const r = { pret: false }; let w, tampon = new Uint8Array(0), bat, chien;
+    r.ouvrir = () => {
+      if (w && w.readyState < 2) return; r.pret = false; tampon = new Uint8Array(0);
+      try { w = new WebSocket(u, ['mqtt']); } catch (_) { return setTimeout(r.ouvrir, 5000); }
+      const moi = w; w.binaryType = 'arraybuffer'; chien = setTimeout(() => { if (!r.pret) moi.close(); }, 9000);
+      w.onopen = () => moi.send(paquet(0x10, new Uint8Array([...txt('MQTT'), 4, 2, 0, 60, ...txt('p' + Math.random().toString(36).slice(2, 14))])));
+      w.onmessage = (e) => {
+        const a = new Uint8Array(e.data), t = new Uint8Array(tampon.length + a.length); t.set(tampon); t.set(a, tampon.length); tampon = t;
+        for (;;) {
+          let i = 1, n = 0, m = 1, o; if (tampon.length < 2) return; do { if (i >= tampon.length) return; o = tampon[i++]; n += (o & 127) * m; m *= 128; } while (o & 128);
+          if (tampon.length < i + n) return; const type = tampon[0] >> 4, q = (tampon[0] >> 1) & 3, c = tampon.slice(i, i + n); tampon = tampon.slice(i + n);
+          if (type === 2) { if (c[1]) return moi.close(); moi.send(paquet(0x82, new Uint8Array([0, 1, ...txt(ecoute), 0]))); }
+          if (type === 9) { r.pret = true; clearTimeout(chien); clearInterval(bat); bat = setInterval(() => { try { moi.send(new Uint8Array([0xC0, 0])); } catch (_) {} }, 25000); etat(true); }
+          if (type === 3) recu(c.slice(2 + (c[0] << 8 | c[1]) + (q ? 2 : 0)));
+        }
+      };
+      w.onclose = () => { if (moi !== w) return; r.pret = false; clearInterval(bat); clearTimeout(chien); etat(L.some((x) => x.pret)); setTimeout(r.ouvrir, 2500); };
+      w.onerror = () => {};
+    };
+    r.dire = (sujet, octets) => { if (!r.pret) return false; const s = new Uint8Array(txt(sujet)), c = new Uint8Array(s.length + octets.length); c.set(s); c.set(octets, s.length); w.send(paquet(0x30, c)); return true; };
+    return r;
+  });
+  for (const r of L) r.ouvrir();
+  return { dire: (sujet, octets) => L.map((r) => { try { return r.dire(sujet, octets); } catch (_) { return false; } }).some(Boolean), reveiller: () => L.forEach((r) => r.ouvrir()), get pret() { return L.some((r) => r.pret); } };
+}
 
-/* photos : chiffrées sur le serveur, ouvertes ici avec l'identifiant et le mot de passe */
+{
+const $ = (i) => document.getElementById(i), el = (t, o = {}) => Object.assign(document.createElement(t), o);
+const DEPOT = 'cleo-theo/grande-piece', D = 'p2';
+
+/* ---------- les vues, et ce qu'on touche dans chacune (en % de la photo ; le premier qui contient le doigt gagne) ---------- */
+const R = (a, b, c, d) => [a, b, c, b, c, d, a, d];
+const VUES = {
+  large: { nom: 'Toute la pièce', z: [['poele', R(45, 53, 52.5, 88), 48.6, 72], ['mur', R(42, 30, 59.5, 86), 56, 46], ['lampe', R(9, 30, 33, 44), 25, 41], ['table', [0, 76, 36, 62, 36, 92, 30, 100, 0, 100], 17, 77], ['fauteuil', R(82, 57, 91.5, 72), 86.5, 64], ['tablebasse', R(88, 72, 100, 92), 94, 80], ['canape', R(72, 60, 90, 98), 80, 76], ['cuisine', R(3, 33, 35.5, 72), 20, 61], ['escalier', R(59.5, 30, 74.5, 80), 68, 64], ['plafond', R(0, 0, 100, 32), 38, 17], ['murblanc', R(74.5, 32, 95.5, 62), 85, 42], ['boiserie', R(95.5, 32, 100, 72)], ['boiserie', R(0, 20, 3.5, 80)], ['sol', R(0, 60, 100, 100), 62, 91]] },
+  cuisine: { nom: 'Coin repas', z: [['lampe', R(46, 34, 62, 44), 59.7, 41], ['poele', R(35.5, 50, 42.5, 66), 39, 57], ['mur', [21, 27, 38.5, 31, 38.5, 65, 21, 73], 29, 46], ['rideaux', R(64, 30, 68.5, 61), 66.5, 42], ['canape', R(47, 51, 64, 58.5), 56, 55.5], ['table', R(39, 58, 69, 88), 53, 66], ['cuisine', R(0, 15, 21, 100), 11, 52], ['cuisine', R(71, 14, 100, 37), 87, 25], ['cuisine', R(76, 55, 100, 100)], ['plafond', R(0, 0, 100, 33), 40, 16], ['murblanc', R(68, 33, 100, 92), 80, 47], ['sol', R(0, 60, 100, 100), 33, 86]] },
+  poele: { nom: 'Coin feu', z: [['lampe', R(5, 19, 22, 41), 9, 37], ['poele', R(44.5, 52, 54.5, 81), 49, 66], ['mur', R(39, 25, 66, 80), 44, 40], ['table', R(0, 60, 29, 100), 15, 68], ['cuisine', R(0, 28, 27.5, 62), 22, 48], ['escalier', R(66, 24, 92, 80), 80, 62], ['plafond', R(0, 0, 100, 28), 27, 13], ['murblanc', R(27.5, 28, 39, 66), 30.5, 45], ['murblanc', R(90, 28, 100, 76)], ['sol', R(0, 60, 100, 100), 66, 90]] },
+  salon: { nom: 'Salon', z: [['lampe', R(0, 48, 8.5, 84), 3.5, 54], ['lampe', R(49, 41, 57, 47)], ['tablebasse', R(33, 72.5, 54, 86), 43, 76], ['canape', R(31, 57, 56.5, 76), 39, 66], ['fauteuil', R(56, 68, 74, 97), 64, 82], ['rideaux', R(16.5, 31, 25, 77), 21, 46], ['rideaux', R(41, 37, 47, 58)], ['rideaux', R(0, 30, 2.5, 100)], ['fenetre', R(23, 36, 42, 70), 32, 47], ['fenetre', R(17.5, 0, 44, 31), 27, 12], ['poele', R(64, 23, 73.5, 78), 69, 52], ['cuisine', R(50, 41, 64, 54), 60, 48.5], ['table', R(45, 53, 62, 68), 53, 56.5], ['tapis', [28, 76, 58, 76, 69, 100, 15, 100], 33, 92], ['plafond', R(60, 0, 100, 18), 84, 10], ['murblanc', R(75, 18, 100, 88), 87, 48], ['murblanc', R(0, 0, 70, 24), 54, 15], ['boiserie', R(0, 18, 60, 78), 10, 38], ['sol', R(0, 60, 100, 100), 86, 92]] } };
+
+/* ---------- ce qu'on propose ; [bouton, couleur, texte envoyé, choix déjà prêt] ---------- */
+const Z = {
+  mur: ['Le mur', 'le mur derrière le poêle', [['Pierre', '#8d8272', 'mur en pierre naturelle de montagne, tons gris, beige et ocre', 'pierre'], ['Ardoise', '#3f464b', 'mur en fines lames d’ardoise gris graphite', 'ardoise'], ['Chaux claire', '#e8e0d0', 'mur à la chaux blanc cassé, avec un panneau de pierre blonde derrière le poêle', 'chaux'], ['Bois et pierre', '#b06a36', 'mur en fines lattes de mélèze, avec un panneau de pierre sombre derrière le poêle', 'meleze'], ['Brique', '#a4553c', 'mur en briques anciennes'], ['Vieux bois', '#6b4a33', 'mur en vieux bois de grange'], ['Béton', '#a3a29d', 'mur en béton ciré gris clair'], ['Vert sapin', '#2f4a3c', 'mur peint en vert sapin mat'], ['Terre cuite', '#b8643f', 'mur peint en terre cuite mate']]],
+  poele: ['Le poêle', 'le poêle à granulés', [['Noir arrondi', '#22211f', 'poêle à granulés noir mat aux formes arrondies', 'pierre'], ['Pierre grise', '#8e918f', 'poêle à granulés habillé de pierre ollaire grise', 'ardoise'], ['Ivoire', '#ebe1cc', 'poêle à granulés en céramique ivoire', 'chaux'], ['Noir et fin', '#383838', 'poêle à granulés cylindrique noir, très fin', 'meleze'], ['Rouge', '#a32821', 'poêle à granulés en céramique rouge'], ['Vert', '#34523f', 'poêle à granulés en céramique vert sapin'], ['Plus grand', '#4a3b31', 'poêle à granulés plus grand, avec une large vitre'], ['Coin à bûches', '#a5764a', 'ajouter à gauche du poêle un range-bûches en métal noir bien rempli']]],
+  table: ['La table', 'la table à manger et ses chaises', [['Chaises en corde', '#c79a5f', 'chaises en chêne clair, assise en corde', 'pierre'], ['Chaises grises', '#4d5357', 'chaises rembourrées gris foncé, pied de table en acier noir', 'ardoise'], ['Pieds tournés', '#d3b182', 'table en chêne aux angles arrondis, pied tourné, chaises en chêne pâle', 'chaux'], ['Chaises noires', '#1f1f1f', 'chaises à barreaux en bois noir', 'meleze'], ['Un banc', '#b98552', 'un long banc en chêne à la place des chaises de devant'], ['Chaises vertes', '#4c6b50', 'chaises en bois peintes en vert sauge'], ['Plateau noir', '#2b2a29', 'plateau de table en bois noir'], ['Table mise', '#e9e2d4', 'table mise pour un dîner entre amis, bougies et vaisselle en grès']]],
+  canape: ['Le canapé', 'le canapé', [['Beige', '#cbbba7', 'canapé droit en lin beige', 'pierre'], ['Gris foncé', '#44484c', 'canapé droit en laine gris anthracite', 'ardoise'], ['Crème', '#ede5d6', 'canapé droit en bouclette crème', 'chaux'], ['Vert', '#4b5a2c', 'canapé droit en velours vert forêt', 'meleze'], ['Rouge brique', '#a5432f', 'canapé droit rouge brique'], ['Bleu nuit', '#26364f', 'canapé droit bleu nuit'], ['Cuir', '#a4622f', 'canapé droit en cuir cognac'], ['Moutarde', '#c9952b', 'canapé droit jaune moutarde'], ['Plus grand', '#b7a88f', 'canapé droit plus long, pour quatre personnes, sans angle']]],
+  rideaux: ['Les rideaux', 'les rideaux', [['Lin clair', '#ddd3c0', 'rideaux unis en lin clair', 'lin'], ['Vert sapin', '#2f4a3c', 'rideaux unis vert sapin', 'sapin'], ['Terre cuite', '#b8643f', 'rideaux unis terre cuite', 'terre'], ['Les vôtres', '#8b7566', 'les rideaux actuels, taupe et beige avec des cœurs', 'coeurs'], ['Blancs', '#fafafa', 'voilages blancs légers'], ['Écossais', '#7e2f2c', 'rideaux en laine à carreaux écossais rouge et gris'], ['Stores en bois', '#c08f58', 'stores en bois clair à la place des rideaux'], ['Sans rideaux', '#6f7a80', 'aucun rideau ni tringle']]],
+  sol: ['Le sol', 'le sol', [['Grand tapis', '#d9ccb4', 'ajouter un grand tapis en laine écrue, bien placé'], ['Parquet clair', '#d1aa74', 'parquet en chêne clair à larges lames sur tout le sol'], ['Parquet foncé', '#6d4a30', 'parquet en chêne foncé à larges lames sur tout le sol'], ['Pierre', '#a59a88', 'dallage en pierre naturelle beige sur tout le sol'], ['Tomettes', '#b0593a', 'tomettes anciennes sur tout le sol'], ['Ardoise', '#40464a', 'grandes dalles d’ardoise sombre sur tout le sol'], ['Plante', '#4f7446', 'ajouter ici une grande plante verte en pot']]],
+  tapis: ['Le tapis', 'le tapis', [['Berbère', '#efe6d2', 'tapis berbère écru à losanges noirs'], ['Rouge', '#96362c', 'tapis persan ancien dans les rouges'], ['Vert', '#54684b', 'tapis en laine vert mousse'], ['Gris', '#85898b', 'tapis en laine gris chiné'], ['Peau', '#f2ece0', 'grandes peaux de mouton claires à la place du tapis'], ['Sans tapis', '#cfcabf', 'aucun tapis, le carrelage est visible']]],
+  lampe: ['Les lampes', 'les lampes à cet endroit', [['Boule en papier', '#f5e8c8', 'grande lanterne ronde en papier'], ['Métal noir', '#242424', 'lampes en métal noir'], ['Rotin', '#c08d4d', 'lampes en rotin tressé'], ['Laiton', '#c29a45', 'lampes en laiton'], ['Bois flotté', '#a58a6b', 'lampe en bois flotté'], ['Verre', '#a9c3c9', 'lampes en verre soufflé'], ['Sans lampe', '#6f7a80', 'aucune lampe à cet endroit']]],
+  cuisine: ['La cuisine', 'les meubles de cuisine', [['Vert sapin', '#2f4a3c', 'façades de cuisine vert sapin mat'], ['Blanc', '#f3f1ec', 'façades de cuisine blanches mates'], ['Bois clair', '#d4b283', 'façades de cuisine en chêne clair'], ['Bleu gris', '#5a6f7e', 'façades de cuisine bleu gris'], ['Terre cuite', '#b8643f', 'façades de cuisine terre cuite'], ['Plan en pierre', '#77756f', 'plan de travail en pierre grise'], ['Zelliges', '#dfe8e1', 'crédence en zelliges blancs']]],
+  plafond: ['Le plafond', 'le plafond et ses poutres', [['Poutres claires', '#e4cfa8', 'poutres et plafond en bois éclairci, presque blond'], ['Poutres foncées', '#5b3b27', 'poutres en bois brun foncé'], ['Fond blanc', '#f6f4ee', 'plafond blanc entre les poutres, poutres en bois inchangées'], ['Lumière douce', '#ffd48a', 'éclairage indirect doux le long des poutres']]],
+  murblanc: ['Ce mur', 'ce mur', [['Terre cuite', '#c98563', 'mur peint en terre cuite claire'], ['Vert sauge', '#94a48a', 'mur peint en vert sauge'], ['Bleu nuit', '#2b3a50', 'mur peint en bleu nuit'], ['Bois', '#c99658', 'mur habillé de lames de bois clair'], ['Bibliothèque', '#8a6544', 'grande bibliothèque en bois du sol au plafond contre ce mur'], ['Un tableau', '#607b8e', 'un grand tableau de paysage de montagne sur ce mur'], ['Des photos', '#dcd7cc', 'un ensemble de cadres photo noirs et bois sur ce mur']]],
+  boiserie: ['Le mur en bois', 'le mur en bois', [['Bois blanchi', '#efe4cf', 'lames de bois blanchies'], ['Bois foncé', '#5f3f2a', 'lames de bois brun foncé'], ['Vert sauge', '#94a48a', 'lames de bois peintes en vert sauge'], ['Des étagères', '#a97a4c', 'étagères en bois avec livres et objets sur ce mur'], ['Un tableau', '#607b8e', 'un tableau de paysage de montagne sur ce mur']]],
+  escalier: ['L’escalier', 'l’escalier', [['Marches foncées', '#5b3b27', 'marches en bois foncé'], ['Tapis d’escalier', '#7f8a7a', 'tapis d’escalier en laine au milieu des marches'], ['Rampe noire', '#1f1f1f', 'rampe et garde-corps fins en métal noir'], ['Blanc et bois', '#f3efe6', 'contremarches blanches, marches en bois'], ['Lumières', '#ffd48a', 'petites lumières douces le long des marches']]],
+  fauteuil: ['Le fauteuil', 'le fauteuil', [['Cuir', '#a4622f', 'fauteuil en cuir cognac'], ['Bouclette', '#efe8da', 'fauteuil rond en bouclette crème'], ['Vert', '#4b5a2c', 'fauteuil en velours vert'], ['À bascule', '#b98552', 'fauteuil à bascule en bois'], ['Deux fauteuils', '#8c8172', 'deux fauteuils identiques côte à côte'], ['Rien', '#cfcabf', 'enlever le fauteuil, laisser l’espace vide']]],
+  tablebasse: ['La table basse', 'la table basse', [['Tronc', '#8f6239', 'table basse en tronc d’arbre massif'], ['Ronde', '#d3b182', 'table basse ronde en chêne clair'], ['Pierre', '#b9ae9c', 'table basse en travertin'], ['Noire', '#242424', 'table basse en métal noir'], ['Verre', '#a9c3c9', 'table basse en verre'], ['Rien', '#cfcabf', 'enlever la table basse, laisser l’espace vide']]],
+  fenetre: ['La vue', 'ce qu’on voit par les fenêtres', [['En plein jour', '#9fd0ef', 'la même pièce en plein jour, soleil et montagnes derrière les vitres'], ['Sous la neige', '#eef4f8', 'dehors, montagnes et sapins sous la neige au crépuscule'], ['Coucher de soleil', '#e88b52', 'dehors, coucher de soleil sur les montagnes, lumière dorée dans la pièce'], ['Nuit étoilée', '#1b2540', 'dehors, nuit étoilée']]],
+  autre: ['Ici', 'cet endroit', [['Plante', '#4f7446', 'ajouter ici une grande plante verte en pot'], ['Lampe', '#ffd48a', 'ajouter ici un lampadaire'], ['Tableau', '#607b8e', 'ajouter ici un tableau de montagne']]] };
+const STYLES = { pierre: 'Pierre et lin', ardoise: 'Ardoise et cuir', chaux: 'Chaux et bois pâle', meleze: 'Bois et vert', avant: 'Aujourd’hui' };
+const DEUX = { cuisine: ['mur', 'table'], poele: ['mur', 'poele'], salon: ['canape', 'rideaux'] };
+const pret = (v, c) => `${v}-${c[DEUX[v][0]]}-${c[DEUX[v][1]]}`;
+const base = (v, s) => s === 'avant' ? { n: 'avant-' + v, mods: [], s } : v === 'large' ? { n: 'large-' + s, mods: [], s } : (() => { const c = { [DEUX[v][0]]: s, [DEUX[v][1]]: v === 'salon' ? 'lin' : s }; return { n: pret(v, c), c, mods: [], s }; })();
+
+const garde = { lire(k) { try { return JSON.parse(localStorage.getItem('piece-' + k)); } catch (_) { return null; } }, ecrire(k, v) { try { v === null ? localStorage.removeItem('piece-' + k) : localStorage.setItem('piece-' + k, JSON.stringify(v)); } catch (_) {} } };
+let page = garde.lire('page'); if (!/^[a-z0-9]{12}$/.test(page)) { page = hasard(12); garde.ecrire('page', page); }
+function hasard(n) { return [...crypto.getRandomValues(new Uint8Array(n))].map((x) => (x % 36).toString(36)).join(''); }
+const piles = Object.fromEntries(Object.keys(VUES).map((v) => [v, [base(v, 'pierre')]])), attente = {}; let vue = 'large', derniere = null;
+const noeud = (v = vue) => piles[v][piles[v].length - 1];
+const sauver = () => garde.ecrire('etat3', { vue, derniere, piles: Object.fromEntries(Object.entries(piles).map(([k, p]) => [k, p.slice(-15)])), attente });
+
+/* ---------- photos et messages chiffrés ---------- */
+let cle = null, sujet = '', R0 = null;
 const net = (t) => t.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g, '');
-async function ouvrir(octets, k = cle) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: octets.slice(0, 12) }, k, octets.slice(12)); }
+const ouvrir = (o, k = cle) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: o.slice(0, 12) }, k, o.slice(12));
+async function fermer(t) { const iv = crypto.getRandomValues(new Uint8Array(12)), x = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cle, new TextEncoder().encode(t))), r = new Uint8Array(12 + x.length); r.set(iv); r.set(x, 12); return r; }
 async function essayer(qui, mdp) {
-  const r = await fetch('img/porte.bin'); if (!r.ok) throw new Error('reseau');
-  const o = new Uint8Array(await r.arrayBuffer()), base = await crypto.subtle.importKey('raw', new TextEncoder().encode(net(qui) + ':' + net(mdp)), 'PBKDF2', false, ['deriveKey']);
-  const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: o.slice(0, 16), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  try { $('envoyer').textContent = 'Envoyer à ' + new TextDecoder().decode(await ouvrir(o.slice(16), k)); } catch (_) { return false; }
+  const r = await fetch(D + '/porte.bin'); if (!r.ok) throw new Error('reseau');
+  const o = new Uint8Array(await r.arrayBuffer()), b = await crypto.subtle.importKey('raw', new TextEncoder().encode(net(qui) + ':' + net(mdp)), 'PBKDF2', false, ['deriveKey']);
+  const k = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: o.slice(0, 16), iterations: 600000 }, b, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  try { sujet = JSON.parse(new TextDecoder().decode(await ouvrir(o.slice(16), k))).sujet; } catch (_) { return false; }
   cle = k; return true;
 }
-const photos = new Map();
-function photo(n) {
-  if (!photos.has(n)) photos.set(n, (async () => { const r = await fetch(`img/${n}.bin`); if (!r.ok) throw new Error(n); return URL.createObjectURL(new Blob([await ouvrir(new Uint8Array(await r.arrayBuffer()))], { type: 'image/jpeg' })); })().catch((e) => { photos.delete(n); throw e; }));
+const photos = new Map(), blobs = new Map();
+function photo(n, sha) {
+  if (!photos.has(n)) photos.set(n, (async () => {
+    const L = sha ? [`https://raw.githubusercontent.com/${DEPOT}/${sha}/m/${n}.bin`, `https://cdn.jsdelivr.net/gh/${DEPOT}@${sha}/m/${n}.bin`] : [`${D}/${n}.bin`, `https://cdn.jsdelivr.net/gh/${DEPOT}@main/${D}/${n}.bin`];
+    for (let i = 0; i < 6; i++) { try { const r = await fetch(L[i % 2]); if (r.ok) { const b = new Blob([await ouvrir(new Uint8Array(await r.arrayBuffer()))], { type: 'image/jpeg' }); blobs.set(n, b); return URL.createObjectURL(b); } } catch (_) {} await new Promise((r) => setTimeout(r, 500 * (i + 1))); }
+    throw new Error(n);
+  })().catch((e) => { photos.delete(n); throw e; }));
   return photos.get(n);
 }
-const nom = (v = vue, e = etat) => `${v}-${e[VUES[v][1]]}-${e[VUES[v][2]]}`;
 
-let jeton = 0;
-async function montrer(doux) {
-  const j = ++jeton; const [, a, b] = VUES[vue];
-  for (const x of $('vues').children) x.setAttribute('aria-pressed', x.dataset.k === vue);
-  $('cartes').replaceChildren(...[a, b].map((k) => { const c = document.createElement('button'); c.type = 'button'; c.className = 'carte'; c.id = 'carte-' + k; c.dataset.k = k;
-    c.innerHTML = '<small></small><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>'; c.querySelector('small').textContent = CHOIX[k][0]; c.querySelector('b').textContent = CHOIX[k][1][etat[k]]; return c; }));
-  $('ronds').hidden = compare; $('curseur').hidden = !compare; $('photo').classList.toggle('compare', compare);
-  $('ronds').replaceChildren(...[a, b].map((k) => { const r = document.createElement('button'); r.type = 'button'; r.className = 'rond'; r.id = 'rond-' + k; r.dataset.k = k; r.textContent = CHOIX[k][0]; [r.style.left, r.style.top] = PLACE[vue][k].map((n) => n + '%'); return r; }));
-  $('comparer').textContent = compare ? 'Retour' : 'Voir avant'; $('comparer').setAttribute('aria-pressed', compare);
-  $('aide').textContent = compare ? 'Faites glisser le trait blanc.' : 'Touchez un rond sur la photo : elle change.';
-  try {
-    const [p, q] = await Promise.all([photo('avant-' + vue), photo(nom())]); if (j !== jeton) return;
-    $('avant').src = p; const i = $('apres');
-    if (i.src !== q) { const n = i.cloneNode(); n.src = q; await n.decode().catch(() => {}); if (j !== jeton) return; if (doux) { n.classList.add('vient'); i.after(n); i.id = ''; setTimeout(() => i.remove(), 400); } else i.replaceWith(n); }
-  } catch (_) { if (j === jeton) $('aide').textContent = 'La photo ne vient pas. Vérifiez la connexion, puis touchez encore.'; }
-  garde.ecrire('choix', { etat, vue });
-  for (const k of [a, b]) { const l = Object.keys(CHOIX[k][1]); photo(nom(vue, { ...etat, [k]: l[(l.indexOf(etat[k]) + 1) % l.length] })).catch(() => {}); }
-  for (const v in VUES) if (v !== vue) photo(nom(v)).catch(() => {});
+/* ---------- regarder : glisser, écarter les doigts, toucher ---------- */
+const cadre = $('cadre'); let W = 1, H = 1, iw = 4, ih = 3, e = 1, tx = 0, ty = 0, reserve = 0, compare = false, xt = 0;
+const couvrir = () => Math.max(W / iw, H / ih), contenir = () => Math.min(W / iw, H / ih);
+function borner() { const lw = iw * e, lh = ih * e, h = H - reserve; tx = lw <= W ? (W - lw) / 2 : Math.min(0, Math.max(W - lw, tx)); ty = lh <= h ? (h - lh) / 2 : Math.min(0, Math.max(h - lh, ty)); }
+function poser(doux) {
+  borner(); cadre.classList.toggle('doux', !!doux); cadre.style.transform = `translate(${tx}px,${ty}px) scale(${e})`;
+  for (const p of $('points').children) placer(p, p.dataset.x, p.dataset.y, doux); const a = attente[vue]; if (cible || a) { const c = cible || a; if (c.x != null) placer($('ici'), c.x, c.y, doux); }
+  if (compare) { const x = Math.max(0, Math.min(100, (xt - tx) / (iw * e) * 100)); $('dessus').style.clipPath = `inset(0 0 0 ${x}%)`; $('trait').style.left = xt + 'px'; } else $('dessus').style.clipPath = '';
 }
-function changer(k) { const l = Object.keys(CHOIX[k][1]); etat[k] = l[(l.indexOf(etat[k]) + 1) % l.length]; essais[k] = (essais[k] || 0) + 1; montrer(true); }
-for (const id of ['ronds', 'cartes']) $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const f = b.id; changer(b.dataset.k); $(f)?.focus({ preventScroll: true }); } });
-$('vues').innerHTML = Object.entries(VUES).map(([k, v]) => `<button type="button" id="vue-${k}" data-k="${k}">${v[0]}</button>`).join('');
-$('vues').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { vue = b.dataset.k; montrer(); } });
-$('hasard').addEventListener('click', () => { for (const k of VUES[vue].slice(1)) { const l = Object.keys(CHOIX[k][1]).filter((x) => x !== etat[k]); etat[k] = l[Math.floor(Math.random() * l.length)]; } essais.surprise = (essais.surprise || 0) + 1; montrer(true); });
-
-/* avant et après */
-let x = 0, tient = false;
-const poser = (v) => { x = Math.max(0, Math.min(100, v)); $('photo').style.setProperty('--x', x + '%'); $('poignee').setAttribute('aria-valuenow', Math.round(x)); };
-const suivre = (e) => { const r = $('photo').getBoundingClientRect(); poser((e.clientX - r.left) / r.width * 100); };
-$('photo').addEventListener('pointerdown', (e) => { if (!compare || e.button) return; tient = true; try { $('photo').setPointerCapture(e.pointerId); } catch (_) {} suivre(e); });
-$('photo').addEventListener('pointermove', (e) => { if (tient) suivre(e); });
-for (const n of ['pointerup', 'pointercancel']) $('photo').addEventListener(n, () => { tient = false; });
-$('poignee').addEventListener('keydown', (e) => { const p = { ArrowLeft: -4, ArrowRight: 4 }[e.key]; if (p) { e.preventDefault(); poser(x + p); } });
-$('comparer').addEventListener('click', () => { compare = !compare; poser(compare ? 50 : 0); if (compare) essais.avant = (essais.avant || 0) + 1; montrer(); });
-
-/* envoi : le message s'affiche, puis part par l'application que la personne choisit */
-const message = () => { const l = ['Voici notre pièce :', ...Object.entries(CHOIX).map(([k, c]) => `${c[0]} : ${c[1][etat[k]]}`)]; const i = $('idee').value.trim(); if (i) l.push('', 'Notre idée : ' + i);
-  const e = Object.entries(essais).map(([k, n]) => `${(CHOIX[k]?.[0] || { surprise: 'Surprise', avant: 'Voir avant' }[k])} ${n}`); if (e.length) l.push('', 'Touches essayées : ' + e.join(', ')); return l.join('\n'); };
-$('envoyer').addEventListener('click', async () => {
-  const t = message(); $('texte').textContent = t; $('texte').hidden = false;
-  if (navigator.share) { try { await navigator.share({ text: t }); $('envoye').textContent = 'Merci !'; return; } catch (e) { if (e.name === 'AbortError') { $('envoye').textContent = 'Rien n’est parti. Touchez encore pour recommencer.'; return; } } }
-  try { await navigator.clipboard.writeText(t); $('envoye').textContent = 'Le message est copié. Collez-le dans un message.'; } catch (_) { $('envoye').textContent = 'Copiez ce message pour l’envoyer.'; }
+function placer(b, x, y, doux) { b.style.transition = doux ? 'transform .45s cubic-bezier(.2,.8,.2,1)' : ''; b.style.transform = `translate(${tx + x * iw * e}px,${ty + y * ih * e}px)`; }
+function mesurer() { const r = $('app').getBoundingClientRect(); W = r.width; H = r.height; }
+function cadrer(tout, doux, fx = .5) { e = tout ? contenir() : couvrir(); tx = W / 2 - fx * iw * e; ty = (H - ih * e) / 2; $('b-tout').setAttribute('aria-pressed', !!tout); poser(doux); }
+function zoomer(k, cx, cy) { const n = Math.max(contenir(), Math.min(couvrir() * 5, e * k)); tx = cx - (cx - tx) * n / e; ty = cy - (cy - ty) * n / e; e = n; $('b-tout').setAttribute('aria-pressed', e <= contenir() * 1.01); poser(); }
+const doigts = new Map(); let depart = null;
+$('scene').addEventListener('pointerdown', (v) => { if (v.button) return; try { $('scene').setPointerCapture(v.pointerId); } catch (_) {} doigts.set(v.pointerId, [v.clientX, v.clientY]); depart = doigts.size === 1 ? { x: v.clientX, y: v.clientY, t: Date.now(), bouge: false } : null; if (compare) { xt = v.clientX; poser(); } });
+$('scene').addEventListener('pointermove', (v) => {
+  const a = doigts.get(v.pointerId); if (!a) return; const P = [...doigts.values()];
+  if (compare) { xt = v.clientX; doigts.set(v.pointerId, [v.clientX, v.clientY]); return poser(); }
+  if (P.length === 2) { const b = P.find((p) => p !== a), d0 = Math.hypot(a[0] - b[0], a[1] - b[1]), d1 = Math.hypot(v.clientX - b[0], v.clientY - b[1]); tx += (v.clientX - a[0]) / 2; ty += (v.clientY - a[1]) / 2; zoomer(d1 / (d0 || 1), (v.clientX + b[0]) / 2, (v.clientY + b[1]) / 2); }
+  else if (P.length === 1) { if (depart && !depart.bouge && Math.hypot(v.clientX - depart.x, v.clientY - depart.y) > 8) depart.bouge = true; if (!depart || depart.bouge) { tx += v.clientX - a[0]; ty += v.clientY - a[1]; poser(); } else return; }
+  doigts.set(v.pointerId, [v.clientX, v.clientY]);
 });
+for (const n of ['pointerup', 'pointercancel']) $('scene').addEventListener(n, (v) => { doigts.delete(v.pointerId); if (n === 'pointerup' && depart && !depart.bouge && !compare && !doigts.size && Date.now() - depart.t < 700) toucher((v.clientX - tx) / (iw * e), (v.clientY - ty) / (ih * e)); depart = null; });
+$('scene').addEventListener('wheel', (v) => { v.preventDefault(); zoomer(Math.exp(-v.deltaY / 500), v.clientX, v.clientY); }, { passive: false });
+addEventListener('resize', () => { if ($('app').hidden) return; const t = $('b-tout').getAttribute('aria-pressed') === 'true', k = e / couvrir(), cx = (W / 2 - tx) / (iw * e); if (document.activeElement === $('texte') && Math.abs($('app').getBoundingClientRect().width - W) < 2) return; mesurer(); e = t ? contenir() : couvrir() * Math.max(1, k); tx = W / 2 - cx * iw * e; ty = (H - ih * e) / 2; poser(); });
+if (window.visualViewport) visualViewport.addEventListener('resize', () => { const k = Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop); document.documentElement.style.setProperty('--clavier', (k > 80 ? k : 0) + 'px'); });
 
+/* ---------- afficher ---------- */
+let jeton = 0, cible = null, dit = null;
+async function montrer(doux, recadre) {
+  const j = ++jeton, v = vue, n = noeud(); habiller(); sauver();
+  try {
+    const q = await photo(n.n, n.sha); if (j !== jeton) return;
+    const i = $('dessus'), k = i.cloneNode(); k.src = q; await k.decode().catch(() => {}); if (j !== jeton) return;
+    if (recadre) { iw = k.naturalWidth; ih = k.naturalHeight; cadre.style.width = iw + 'px'; cadre.style.height = ih + 'px'; i.replaceWith(k); cadrer(false, false, { large: .45, cuisine: .46, poele: .5, salon: .42 }[v]); }
+    else if (doux) { k.classList.add('vient'); i.after(k); i.id = ''; setTimeout(() => i.remove(), 720); poser(); } else { i.replaceWith(k); poser(); }
+    photo('avant-' + v).then((a) => { if (v === vue) $('dessous').src = a; }).catch(() => {});
+  } catch (_) { if (j === jeton) dire('La photo ne vient pas. Vérifiez la connexion.', [['Réessayer', () => montrer(doux, recadre)]]); }
+}
+const manque = (v = vue) => { if (!derniere || derniere === v) return []; const ici = new Set(noeud(v).mods.map((m) => m.i)), la = new Set(VUES[v].z.map((z) => z[0])); return noeud(derniere).mods.filter((m) => !ici.has(m.i) && la.has(m.z)); };
+function habiller() {
+  for (const b of $('tete').children) { b.setAttribute('aria-pressed', b.dataset.v === vue); if (b.dataset.v === vue) { b.classList.remove('neuf'); $('tete').scrollLeft = b.offsetLeft - ($('tete').clientWidth - b.offsetWidth) / 2; } }
+  const a = attente[vue], n = noeud(), occupe = !!(cible || a);
+  $('points').hidden = occupe || compare; if ($('points').dataset.v !== vue) { $('points').dataset.v = vue; $('points').replaceChildren(...VUES[vue].z.filter((z) => z[2]).map(([k, , x, y]) => { const b = el('button', { type: 'button', ariaLabel: Z[k][0] }); b.dataset.x = x / 100; b.dataset.y = y / 100; b.dataset.k = k; return b; })); }
+  $('ici').hidden = !(cible?.x != null || a?.x != null); $('ici').querySelector('b').hidden = !a || !!cible; $('ici').querySelector('i').hidden = !!a && !cible;
+  const l = $('lueur'); l.hidden = !a || !!cible; if (a) { l.style.left = (a.x ?? .5) * 100 + '%'; l.style.top = (a.y ?? .5) * 100 + '%'; l.style.height = a.x == null ? '160%' : '62%'; l.style.aspectRatio = '1'; }
+  $('compare').hidden = !compare; $('b-avant').setAttribute('aria-pressed', compare); $('b-avant').disabled = occupe || n.n.startsWith('avant-'); $('b-annuler').disabled = piles[vue].length < 2 || !!a; $('b-styles').disabled = !!a;
+  $('dit').hidden = !!cible || compare; if (compare || cible) return;
+  if (a) return parler(`${a.t}, un instant…`); if (dit) return parler(dit.t, dit.b);
+  const m = manque(); if (m.length) return parler('Vos changements ne sont pas encore ici.', [['Les ajouter', () => reporter(m), 1]]);
+  parler($('b-tout').getAttribute('aria-pressed') === 'true' && W < H && iw > ih * 2 ? 'Tournez le téléphone pour voir plus grand' : 'Touchez ce que vous voulez changer');
+}
+function parler(t, b = []) { $('dit').classList.toggle('trois', b.length > 2); $('dit').replaceChildren(el('span', { textContent: t }), ...b.map(([n, f, fort]) => el('button', { type: 'button', textContent: n, className: fort ? 'fort' : '', onclick: () => { dit = null; f(); } }))); }
+function dire(t, b) { dit = { t, b }; habiller(); }
+
+/* ---------- toucher, puis choisir ou écrire ---------- */
+const dedans = (p, x, y) => { let d = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > y) !== (p[j + 1] > y) && x < (p[j] - p[i]) * (y - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) d = !d; return d; };
+function toucher(x, y, z) {
+  if (!$('changer').hidden || !$('styles').hidden || !$('info').hidden) { if (document.activeElement === $('texte')) $('texte').blur(); fermerTout(); return; }
+  if (attente[vue]) return; if (x < 0 || y < 0 || x > 1 || y > 1) return;
+  z = z || VUES[vue].z.find((k) => dedans(k[1], x * 100, y * 100))?.[0] || 'autre'; dit = null; cible = { x, y, z };
+  $('quoi').textContent = Z[z][0]; $('texte').value = ''; $('texte').placeholder = { canape: 'Un canapé bleu en velours…', mur: 'De la pierre plus claire…', sol: 'Un tapis rond…', autre: 'Ce que vous voulez ici…' }[z] || 'Écrivez ce que vous voulez…';
+  const n = noeud(), D2 = n.c && DEUX[vue]?.includes(z) ? n.c[z] : null;
+  $('idees').replaceChildren(...Z[z][2].filter((i) => !i[3] || i[3] !== D2).map((i) => { const b = el('button', { type: 'button', textContent: i[0], onclick: () => choisir(i) }); b.style.setProperty('--c', i[1]); return b; }));
+  $('changer').hidden = false; $('changer').scrollTop = 0; if (W < 900) reserve = $('changer').offsetHeight - 20; tx = W / 2 - x * iw * e; if (W >= 900) tx = Math.min(tx, W / 2 - 200 - x * iw * e + 0); ty = (H - reserve) / 2 - y * ih * e; habiller(); poser(true);
+}
+function fermerTout() { for (const f of document.querySelectorAll('.feuille')) f.hidden = true; cible = null; reserve = 0; if (e >= couvrir() * .99 && ih * e <= H * 1.01) ty = 0; habiller(); poser(true); }
+for (const b of document.querySelectorAll('.croix')) b.addEventListener('click', fermerTout);
+$('points').addEventListener('click', (v) => { const b = v.target.closest('button'); if (b) toucher(+b.dataset.x, +b.dataset.y, b.dataset.k); });
+$('libre').addEventListener('submit', (v) => { v.preventDefault(); const t = $('texte').value.trim(); if (!t) return $('texte').focus(); $('texte').blur(); choisir([t.length > 34 ? t.slice(0, 32) + '…' : t, '', t]); });
+function empiler(v, n) { piles[v].push(n); derniere = n.mods.length ? v : derniere; }
+function choisir([t, , texte, d]) {
+  const c = cible, n = noeud(), mod = { i: hasard(6), z: c.z, t, d: d || null, texte };
+  if (d && n.c && DEUX[vue]?.includes(c.z)) { const k = { ...n.c, [c.z]: d }; empiler(vue, { n: pret(vue, k), c: k, mods: [...n.mods.filter((m) => m.z !== c.z), mod], s: n.s }); fermerTout(); return montrer(true); }
+  const x = { x: +c.x.toFixed(4), y: +c.y.toFixed(4), zone: Z[c.z][1], texte, t, mods: [...n.mods, mod] }; fermerTout(); demander(vue, x);
+}
+function reporter(m) {
+  const n = noeud(), D2 = DEUX[vue];
+  if (n.c && m.every((k) => k.d && D2.includes(k.z))) { const c = { ...n.c }; for (const k of m) c[k.z] = k.d; empiler(vue, { n: pret(vue, c), c, mods: [...n.mods, ...m], s: n.s }); return montrer(true); }
+  const s = noeud(derniere); demander(vue, { x: null, y: null, zone: '', texte: 'Faire ici les mêmes changements que sur la dernière image : ' + m.map((k) => `${Z[k.z][1]} : ${k.texte}`).join(' ; ').slice(0, 230), t: 'Vos changements', ref: s.sha ? s.n : null, mods: [...n.mods, ...m] });
+}
+
+/* ---------- la demande part, l'image revient ---------- */
+async function envoyer(o) { if (!R0?.pret) return false; return R0.dire(sujet + '/a', await fermer(JSON.stringify({ ...o, page, t: Date.now() }))); }
+function demander(v, o) { attente[v] = { ...o, id: hasard(16), base: noeud(v).n, debut: Date.now(), recu: false }; dit = null; if (v === vue) habiller(); poser(); sauver(); suivre(v); }
+function suivre(v) {
+  const a = attente[v]; if (!a) return; let dernier = 0;
+  const h = setInterval(() => {
+    if (attente[v] !== a) return clearInterval(h); const s = (Date.now() - a.debut) / 1000;
+    if (v === vue) { const p = Math.round(97 * (1 - Math.exp(-s / 9))); $('ici').querySelector('b').style.setProperty('--p', p + '%'); $('ici').querySelector('span').textContent = p + ' %'; if (a.x == null && !cible && !compare) parler(`${a.t}, ${p} %`); }
+    if (Date.now() - dernier > (a.recu ? 9000 : 3000)) { dernier = Date.now(); envoyer({ id: a.id, vue: v, base: a.base, ref: a.ref || null, x: a.x, y: a.y, zone: a.zone, texte: a.texte }); }
+    if (!a.recu && s > 25) { delete attente[v]; clearInterval(h); rate(v, a, 'L’atelier ne répond pas pour le moment.'); } else if (s > 150) { delete attente[v]; clearInterval(h); rate(v, a, 'C’est trop long cette fois.'); }
+  }, 250);
+}
+function rate(v, a, t) { sauver(); const f = () => { const { id, debut, recu, base: b, ...o } = a; demander(v, o); }; if (v === vue) dire(t, [['Réessayer', f, 1]]); else badge(v); }
+function badge(v) { [...$('tete').children].find((b) => b.dataset.v === v)?.classList.add('neuf'); }
+async function recu(octets) {
+  let d; try { d = JSON.parse(new TextDecoder().decode(await ouvrir(octets))); } catch (_) { return; }
+  const v = Object.keys(attente).find((k) => attente[k]?.id === d.id); if (!v) return; const a = attente[v];
+  if (d.etat === 'recu') { a.recu = true; return; }
+  if (d.etat === 'fini') { delete attente[v]; sauver(); return dire('Toutes les modifications prévues sont faites. Les styles restent ouverts.', []); }
+  if (d.etat === 'rate') { delete attente[v]; return rate(v, a, 'Ça n’a pas marché cette fois.'); }
+  if (d.etat !== 'fait' || a.arrive) return; a.arrive = true;
+  try { await photo(d.n, d.sha); } catch (_) { a.arrive = false; return; }
+  if (attente[v] !== a) return; delete attente[v]; empiler(v, { n: d.n, sha: d.sha, mods: a.mods, s: noeud(v).s }); sauver();
+  if (v !== vue) return badge(v);
+  dit = { t: 'Ça vous plaît ?', b: [['Oui', () => habiller(), 1], ['Autre essai', () => { piles[v].pop(); montrer(true); const { id, debut, recu: r, base: b, arrive, ...o } = a; demander(v, o); }], ['Non', annuler]] }; const z = a.x != null ? [0, 0, a.x * 100, a.y * 100] : VUES[v].z.find((k) => k[2] && a.mods.at(-1)?.z === k[0]); if (z && $('b-tout').getAttribute('aria-pressed') !== 'true') { tx = W / 2 - z[2] / 100 * iw * e; ty = H * .42 - z[3] / 100 * ih * e; poser(true); } montrer(true);
+}
+
+/* ---------- boutons ---------- */
+function annuler() { if (piles[vue].length < 2 || attente[vue]) return; const n = piles[vue].pop(); if (n.g) for (const v in piles) if (v !== vue && piles[v][piles[v].length - 1].g === n.g && piles[v].length > 1) piles[v].pop(); dit = null; montrer(true); }
+$('b-annuler').addEventListener('click', annuler);
+$('b-avant').addEventListener('click', () => { compare = !compare; xt = W / 2; dit = null; habiller(); poser(); });
+$('b-tout').addEventListener('click', () => { const t = $('b-tout').getAttribute('aria-pressed') !== 'true', cx = (W / 2 - tx) / (iw * e); cadrer(t, true, cx); habiller(); });
+$('b-styles').addEventListener('click', async () => {
+  if (!$('styles').hidden) return fermerTout(); fermerTout(); compare = false; habiller(); poser(); $('styles').hidden = false;
+  $('galerie').replaceChildren(...Object.entries(STYLES).map(([s, t]) => { const b = el('button', { type: 'button', id: 'style-' + s }), i = el('img', { alt: '' }); photo((s === 'avant' ? 'avant-large' : 'large-' + s)).then((q) => { i.src = q; }).catch(() => {}); b.append(i, el('span', { textContent: t })); b.onclick = () => { const g = hasard(6); for (const v in piles) if (!attente[v]) piles[v].push({ ...base(v, s), g }); derniere = null; dit = null; fermerTout(); montrer(true); }; return b; }));
+});
+$('b-info').addEventListener('click', () => { fermerTout(); $('info').hidden = false; });
+$('b-garder').addEventListener('click', async () => {
+  const b = blobs.get(noeud().n); if (!b) return; const f = new File([b], 'notre-piece.jpg', { type: 'image/jpeg' });
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (_) {} return; }
+  const a = el('a', { href: URL.createObjectURL(b), download: 'notre-piece.jpg' }); document.body.append(a); a.click(); a.remove(); dire('La photo est enregistrée.', []); setTimeout(() => { if (dit?.t === 'La photo est enregistrée.') { dit = null; habiller(); } }, 3000);
+});
+$('tete').replaceChildren(...Object.entries(VUES).map(([k, v]) => { const b = el('button', { type: 'button', textContent: v.nom, id: 'vue-' + k }); b.dataset.v = k; return b; }));
+$('tete').addEventListener('click', (v) => { const b = v.target.closest('button'); if (!b) return; fermerTout(); compare = false; dit = null; vue = b.dataset.v; montrer(false, true); });
+addEventListener('keydown', (v) => { if (v.key === 'Escape') fermerTout(); });
+
+/* ---------- entrée ---------- */
 async function entrer(qui, mdp, seul) {
   $('entrer').disabled = true; $('entrer').textContent = 'Un instant…'; $('faux').textContent = '';
   try {
-    if (await essayer(qui, mdp)) { garde.ecrire('acces', [qui, mdp]); const g = garde.lire('choix'); if (g && VUES[g.vue]) { for (const k in CHOIX) if (CHOIX[k][1][g.etat?.[k]]) etat[k] = g.etat[k]; vue = g.vue; } $('entree').hidden = true; $('jeu').hidden = false; scrollTo(0, 0); await montrer(); }
-    else { garde.ecrire('acces', null); if (!seul) $('faux').textContent = 'Ce n’est pas ça. Vérifiez les deux mots, puis réessayez.'; }
+    if (await essayer(qui, mdp)) {
+      garde.ecrire('acces', [qui, mdp]); const g = garde.lire('etat3');
+      if (g?.piles) { for (const v in VUES) if (Array.isArray(g.piles[v]) && g.piles[v].length && g.piles[v].every((n) => n?.n && Array.isArray(n.mods))) piles[v] = g.piles[v]; if (VUES[g.vue]) vue = g.vue; derniere = VUES[g.derniere] ? g.derniere : null; for (const v in g.attente || {}) if (VUES[v] && Date.now() - g.attente[v].debut < 120000) attente[v] = { ...g.attente[v], arrive: false }; }
+      R0 = relais(['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'], `${sujet}/p/${page}`, recu);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) R0.reveiller(); });
+      $('entree').hidden = true; $('app').hidden = false; mesurer(); await montrer(false, true); for (const v in attente) suivre(v);
+      for (const v in VUES) if (v !== vue) photo(noeud(v).n, noeud(v).sha).catch(() => {});
+    } else { garde.ecrire('acces', null); if (!seul) $('faux').textContent = 'Ce n’est pas ça. Vérifiez les deux mots, puis réessayez.'; }
   } catch (_) { $('faux').textContent = 'La page ne répond pas. Vérifiez votre connexion, puis réessayez.'; }
   $('entrer').disabled = false; $('entrer').textContent = 'Entrer';
 }
-$('porte').addEventListener('submit', (e) => { e.preventDefault(); entrer($('qui').value, $('mdp').value); });
+$('porte').addEventListener('submit', (v) => { v.preventDefault(); entrer($('qui').value, $('mdp').value); });
 const deja = garde.lire('acces'); if (deja) entrer(deja[0], deja[1], true);
 }
 </script>
